@@ -1,0 +1,13 @@
+diff --git a/cmake-tool/helpers/application_settings.cmake b/cmake-tool/helpers/application_settings.cmake
+index 6900f2e..84ecc8f 100644
+--- a/cmake-tool/helpers/application_settings.cmake
++++ b/cmake-tool/helpers/application_settings.cmake
+@@ -176,7 +176,7 @@ function(correct_platform_strings)
+       "rocketchip:rocketchip-base,rocketchip-zcu102"
+       "-KernelARMPlatform"
+       "imx6:sabre,wandq,nitrogen6sx"
+-      "bcm2837:rpi3"
++      "bcm2837:rpi3,rpizero2w"
+       "bcm2711:rpi4"
+       "exynos5:exynos5410,exynos5422"
+       "am335x:am335x-boneblack,am335x-boneblue,am335x-bone"

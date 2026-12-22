@@ -1,0 +1,149 @@
+diff --git a/libplatsupport/CMakeLists.txt b/libplatsupport/CMakeLists.txt
+index a931899..bad187c 100644
+--- a/libplatsupport/CMakeLists.txt
++++ b/libplatsupport/CMakeLists.txt
+@@ -93,6 +93,10 @@ if(KernelArchARM)
+   list(APPEND deps src/arch/arm/irqchip/tegra.c)
+   list(APPEND deps src/arch/arm/irqchip/gicv3.c)
+   list(APPEND deps src/arch/arm/irqchip/omap3.c)
++  if(KernelARMPlatform STREQUAL "rpizero2w")
++    list(APPEND deps src/arch/arm/irqchip/bcm2836.c)
++    list(APPEND irqchip_modules "-Wl,--undefined=bcm2836_ptr")
++  endif()
+   # Link the IRQ chip parser modules
+   list(APPEND irqchip_modules
+        "-Wl,--undefined=arm_gic_ptr,--undefined=tegra_ictlr_ptr,--undefined=arm_gicv3_ptr,\
+diff --git b/libplatsupport/src/arch/arm/irqchip/bcm2836.c b/libplatsupport/src/arch/arm/irqchip/bcm2836.c
+new file mode 100644
+index 0000000..610b0ba
+--- /dev/null
++++ b/libplatsupport/src/arch/arm/irqchip/bcm2836.c
+@@ -0,0 +1,128 @@
++/*
++ * Copyright 2026, seL4 on RPi Zero 2 W port
++ *
++ * SPDX-License-Identifier: BSD-2-Clause
++ *
++ * FDT interrupt parser for the BCM2836/BCM2837 (Raspberry Pi 2/3, Zero 2 W)
++ * interrupt subsystem.
++ *
++ * Topology (see kernel/tools/dts/rpi3.dts):
++ *
++ *   peripheral device  --interrupt-parent-->  armctrl-ic @7e00b200
++ *   armctrl-ic         --interrupt-parent-->  local_intc @40000000  (ROOT)
++ *   local_intc         --interrupt-parent-->  local_intc            (self -> root)
++ *
++ * ps_fdt_walk_irqs() always resolves up to the *root* controller before
++ * looking for a parser, so the compatible string it checks is that of the
++ * local_intc ("brcm,bcm2836-l1-intc"), even though a peripheral's "interrupts"
++ * property is encoded for its immediate parent, the armctrl.
++ *
++ * The SoC's global interrupt-parent is the armctrl, so every peripheral
++ * (the BCM system timer included) encodes interrupts in the armctrl's
++ * #interrupt-cells = <2> form: <bank, index>, where
++ *      bank 0 = ARM "basic" pending  -> seL4 IRQ = BASIC_IRQ_OFFSET  + index
++ *      bank 1 = GPU pending register 1 (GPU IRQ 0..31)  -> NORMAL_IRQ_OFFSET + index
++ *      bank 2 = GPU pending register 2 (GPU IRQ 32..63) -> NORMAL_IRQ_OFFSET + 32 + index
++ *
++ * These offsets must match the seL4 kernel numbering in
++ * kernel/include/drivers/irq/bcm2836-armctrl-ic.h
++ * (BASIC_IRQ_OFFSET = 32, NORMAL_IRQ_OFFSET = 64).
++ *
++ * Example: the BCM system timer exposes channels 1 and 3 as <1 1> and <1 3>,
++ * which map to seL4 IRQ 65 and 67 respectively.
++ */
++
++#include <assert.h>
++#include <errno.h>
++#include <stdbool.h>
++
++#include <utils/util.h>
++
++#include "../../../irqchip.h"
++
++#define BCM2836_INT_CELL_COUNT 2
++
++/* cell offsets within a single "interrupts" entry */
++typedef enum {
++    BANK_CELL_OFFSET,
++    INDEX_CELL_OFFSET
++} bcm2836_interrupt_cell_offset;
++
++/* Must mirror kernel/include/drivers/irq/bcm2836-armctrl-ic.h */
++#define BASIC_IRQ_OFFSET  32
++#define NORMAL_IRQ_OFFSET  (BASIC_IRQ_OFFSET + 32)
++#define GPU_BANK_SIZE      32
++
++static int parse_bcm2836_interrupts(char *dtb_blob, int node_offset, int intr_controller_phandle,
++                                    irq_walk_cb_fn_t callback, void *token)
++{
++    bool is_extended = false;
++    int prop_len = 0;
++    const void *interrupts_prop = get_interrupts_prop(dtb_blob, node_offset, &is_extended, &prop_len);
++    assert(interrupts_prop != NULL);
++    int total_cells = prop_len / sizeof(uint32_t);
++
++    /* 'interrupts-extended' prepends the controller phandle to each entry */
++    int stride = BCM2836_INT_CELL_COUNT + (is_extended == true);
++    int num_interrupts = total_cells / stride;
++
++    assert(total_cells % stride == 0);
++
++    for (int i = 0; i < num_interrupts; i++) {
++        ps_irq_t curr_irq = {0};
++        const void *curr = interrupts_prop + (i * stride * sizeof(uint32_t));
++        curr_irq.type = PS_INTERRUPT;
++
++        uint32_t bank = 0;
++        uint32_t index = 0;
++        if (is_extended) {
++            if (READ_CELL(1, curr, 0) != intr_controller_phandle) {
++                /* Interrupt routed to a different controller than the root; bail. */
++                return -EINVAL;
++            }
++            bank = READ_CELL(1, curr, BANK_CELL_OFFSET + 1);
++            index = READ_CELL(1, curr, INDEX_CELL_OFFSET + 1);
++        } else {
++            bank = READ_CELL(1, curr, BANK_CELL_OFFSET);
++            index = READ_CELL(1, curr, INDEX_CELL_OFFSET);
++        }
++
++        long irq_number;
++        switch (bank) {
++        case 0:
++            /* ARM "basic" pending register */
++            irq_number = BASIC_IRQ_OFFSET + index;
++            break;
++        case 1:
++            /* GPU pending register 1 (GPU IRQ 0..31) */
++            irq_number = NORMAL_IRQ_OFFSET + index;
++            break;
++        case 2:
++            /* GPU pending register 2 (GPU IRQ 32..63) */
++            irq_number = NORMAL_IRQ_OFFSET + GPU_BANK_SIZE + index;
++            break;
++        default:
++            ZF_LOGE("Invalid BCM2836 interrupt bank %" PRIu32, bank);
++            return -EINVAL;
++        }
++
++        curr_irq.irq.number = irq_number;
++        int error = callback(curr_irq, i, num_interrupts, token);
++        if (error) {
++            return error;
++        }
++    }
++
++    return 0;
++}
++
++char *bcm2836_compatible_list[] = {
++    /* Root controller the walker lands on (peripherals encode for the armctrl). */
++    "brcm,bcm2836-l1-intc",
++    "brcm,bcm2835-l1-intc",
++    /* Defensive: in case a device resolves directly to the armctrl as root. */
++    "brcm,bcm2836-armctrl-ic",
++    "brcm,bcm2835-armctrl-ic",
++    NULL
++};
++DEFINE_IRQCHIP_PARSER(bcm2836, bcm2836_compatible_list, parse_bcm2836_interrupts);

@@ -1,0 +1,1792 @@
+
+
+U-Boot 2025.01 (Nov 19 2026 - 15:28:52 +0000)
+
+DRAM:  448 MiB
+RPI Zero 2 W (0x902120)
+Core:  88 devices, 13 uclasses, devicetree: board
+MMC:   mmc@7e202000: 0, mmcnr@7e300000: 1
+Loading Environment from FAT... Unable to read "uboot.env" from mmc0:1... 
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Net:   No ethernet found.
+[?25h
+starting USB...
+Bus usb@7e980000: USB DWC2
+scanning bus usb@7e980000 for devices... 1 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot:  2  0 
+U-Boot> loadx 0x11000000
+## Ready for binary (xmodem) download to 0x11000000 at 115200 bps...## Total Size      = 0x00020000 = 131072 Bytes
+## Start Addr      = 0x11000000
+U-Boot> crc32 11000000 20000
+CRC32 for 11000000 ... 1101ffff ==> 70db5aea
+U-Boot> loadx 0x11020000
+## Ready for binary (xmodem) download to 0x11020000 at 115200 bps...## Total Size      = 0x00020000 = 131072 Bytes
+## Start Addr      = 0x11020000
+U-Boot> crc32 11020000 20000
+CRC32 for 11020000 ... 1103ffff ==> 0a536039
+U-Boot> loadx 0x11040000
+## Ready for binary (xmodem) download to 0x11040000 at 115200 bps...C
+Cancelled
+## Binary (xmodem) download aborted
+U-Boot> loadx 0x11040000
+## Ready for binary (xmodem) download to 0x11040000 at 115200 bps...## Total Size      = 0x00020000 = 131072 Bytes
+## Start Addr      = 0x11040000
+U-Boot> crc32 11040000 20000
+CRC32 for 11040000 ... 1105ffff ==> 95524303
+U-Boot> loadx 0x11060000
+## Ready for binary (xmodem) download to 0x11060000 at 115200 bps...## Total Size      = 0x00020000 = 131072 Bytes
+## Start Addr      = 0x11060000
+U-Boot> crc32 11060000 20000
+CRC32 for 11060000 ... 1107ffff ==> fffd2d7a
+U-Boot> loadx 0x11080000
+## Ready for binary (xmodem) download to 0x11080000 at 115200 bps...## Total Size      = 0x00020000 = 131072 Bytes
+## Start Addr      = 0x11080000
+U-Boot> crc32 11080000 20000
+CRC32 for 11080000 ... 1109ffff ==> f5605a0a
+U-Boot> loadx 0x110a0000
+## Ready for binary (xmodem) download to 0x110A0000 at 115200 bps...## Total Size      = 0x00020000 = 131072 Bytes
+## Start Addr      = 0x110A0000
+U-Boot> crc32 110a0000 20000
+CRC32 for 110a0000 ... 110bffff ==> bb60ddfb
+U-Boot> loadx 0x110c0000
+## Ready for binary (xmodem) download to 0x110C0000 at 115200 bps...## Total Size      = 0x00020000 = 131072 Bytes
+## Start Addr      = 0x110C0000
+U-Boot> crc32 110c0000 20000
+CRC32 for 110c0000 ... 110dffff ==> 9314a9f8
+U-Boot> loadx 0x110e0000
+## Ready for binary (xmodem) download to 0x110E0000 at 115200 bps...## Total Size      = 0x00020000 = 131072 Bytes
+## Start Addr      = 0x110E0000
+U-Boot> crc32 110e0000 20000
+CRC32 for 110e0000 ... 110fffff ==> 1678640a
+U-Boot> loadx 0x11100000
+## Ready for binary (xmodem) download to 0x11100000 at 115200 bps...## Total Size      = 0x00016c00 = 93184 Bytes
+## Start Addr      = 0x11100000
+U-Boot> crc32 11100000 16994
+CRC32 for 11100000 ... 11116993 ==> 219d7bd2
+U-Boot> unzip 11000000 10000000 800000
+Uncompressed size: 3509016 = 0x358B18
+U-Boot> crc32 10000000 358b18
+CRC32 for 10000000 ... 10358b17 ==> 809a254b
+U-Boot> go 0x10000000
+## Starting application at 0x10000000 ...
+
+ELF-loader started on CPU: ARM Ltd. Cortex-A53 r0p4
+  paddr=[8b3000..c1308f]
+No DTB passed in from boot loader.
+Looking for DTB in CPIO archive...found at 8f9508.
+Loaded DTB from 8f9508.
+   paddr=[444000..44cfff]
+ELF-loading image 'kernel' to 200000
+  paddr=[200000..443fff]
+  vaddr=[ffffffffc0000000..ffffffffc0243fff]
+  virt_entry=ffffffffc0000000
+ELF-loading image 'rootserver' to 44d000
+  paddr=[44d000..892fff]
+  vaddr=[400000..845fff]
+  virt_entry=40f898
+Enabling MMU and jumping to entry point...
+
+Bootstrapping kernel
+Available phys memory regions: 1
+  [200000..8000000)
+Reserved virt address space regions: 3
+  [ffffff8000200000..ffffff8000444000)
+  [ffffff8000444000..ffffff800044c496)
+  [ffffff800044d000..ffffff8000893000)
+Booting all finished, dropped to user space
+Node 0 of 1
+IOPT levels:     0
+IPC buffer:      0x846000
+Empty slots:     [1186 --> 8192)
+sharedFrames:    [0 --> 0)
+userImageFrames: [31 --> 1125)
+userImagePaging: [16 --> 21)
+untypeds:        [1125 --> 1186)
+Initial thread domain: 0
+Initial thread cnode size: 13
+List of untypeds
+------------------
+Paddr    | Size   | Device
+0 | 21 | 1
+0x8000000 | 27 | 1
+0x10000000 | 28 | 1
+0x20000000 | 29 | 1
+0x40001000 | 12 | 1
+0x40002000 | 13 | 1
+0x40004000 | 14 | 1
+0x40008000 | 15 | 1
+0x40010000 | 16 | 1
+0x40020000 | 17 | 1
+0x40040000 | 18 | 1
+0x40080000 | 19 | 1
+0x40100000 | 20 | 1
+0x40200000 | 21 | 1
+0x40400000 | 22 | 1
+0x40800000 | 23 | 1
+0x41000000 | 24 | 1
+0x42000000 | 25 | 1
+0x44000000 | 26 | 1
+0x48000000 | 27 | 1
+0x50000000 | 28 | 1
+0x60000000 | 29 | 1
+0x80000000 | 31 | 1
+0x100000000 | 32 | 1
+0x200000000 | 33 | 1
+0x400000000 | 34 | 1
+0x800000000 | 35 | 1
+0x1000000000 | 36 | 1
+0x2000000000 | 37 | 1
+0x4000000000 | 38 | 1
+0x8000000000 | 39 | 1
+0x200000 | 16 | 0
+0x44c4a0 | 5 | 0
+0x44c4c0 | 6 | 0
+0x44c500 | 8 | 0
+0x44c600 | 9 | 0
+0x44c800 | 11 | 0
+0x893000 | 12 | 0
+0x894000 | 14 | 0
+0x898000 | 15 | 0
+0x8a0000 | 17 | 0
+0x8c0000 | 18 | 0
+0x900000 | 20 | 0
+0xa00000 | 21 | 0
+0xc00000 | 22 | 0
+0x1000000 | 24 | 0
+0x2000000 | 25 | 0
+0x4000000 | 25 | 0
+0x6000000 | 24 | 0
+0x7000000 | 23 | 0
+0x7800000 | 22 | 0
+0x7c00000 | 21 | 0
+0x7e00000 | 20 | 0
+0x7f00000 | 19 | 0
+0x7fd9880 | 7 | 0
+0x7fd9900 | 8 | 0
+0x7fd9a00 | 9 | 0
+0x7fd9c00 | 10 | 0
+0x7fda000 | 13 | 0
+0x7fdc000 | 14 | 0
+0x7fe0000 | 17 | 0
+Untyped summary
+1 untypeds of size 5
+1 untypeds of size 6
+1 untypeds of size 7
+2 untypeds of size 8
+2 untypeds of size 9
+1 untypeds of size 10
+1 untypeds of size 11
+2 untypeds of size 12
+2 untypeds of size 13
+3 untypeds of size 14
+2 untypeds of size 15
+2 untypeds of size 16
+3 untypeds of size 17
+2 untypeds of size 18
+2 untypeds of size 19
+3 untypeds of size 20
+4 untypeds of size 21
+3 untypeds of size 22
+2 untypeds of size 23
+3 untypeds of size 24
+3 untypeds of size 25
+1 untypeds of size 26
+2 untypeds of size 27
+2 untypeds of size 28
+2 untypeds of size 29
+1 untypeds of size 31
+1 untypeds of size 32
+1 untypeds of size 33
+1 untypeds of size 34
+1 untypeds of size 35
+1 untypeds of size 36
+1 untypeds of size 37
+1 untypeds of size 38
+1 untypeds of size 39
+Switching to a safer, bigger stack... 
+seL4 Test
+=========
+
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 2147483648, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 1073741824, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 536870912, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 268435456, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 134217728, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 67108864, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 33554432, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 16777216, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 8388608, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 4194304, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 2097152, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 1048576, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 524288, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 262144, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 131072, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 65536, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 32768, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 16384, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 8192, error 1
+Starting test suite sel4test
+Starting test 0: Test that there are tests
+Starting test 1: SYSCALL0000
+Starting test 2: SYSCALL0001
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+Starting test 3: SYSCALL0002
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+Starting test 4: SYSCALL0004
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404ff4]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404ff4]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404ff4]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404ff4]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404ff4]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404ff4]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404ff4]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404ff4]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404ff4]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404ff4]: CNodeCap: Illegal Operation attempted.>>[0m
+Starting test 5: SYSCALL0005
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+Starting test 6: SYSCALL0006
+          Starting test 7: SYSCALL0010
+Starting test 8: SYSCALL0011
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: Attempted to invoke a null cap #0.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: Attempted to invoke a null cap #0.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: Attempted to invoke a null cap #0.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: Attempted to invoke a null cap #0.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: Attempted to invoke a null cap #0.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: Attempted to invoke a null cap #0.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: Attempted to invoke a null cap #0.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: Attempted to invoke a null cap #0.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: Attempted to invoke a null cap #0.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: Attempted to invoke a null cap #0.>>[0m
+Starting test 9: SYSCALL0012
+Starting test 10: SYSCALL0013
+Starting test 11: SYSCALL0014
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+Starting test 12: SYSCALL0015
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @404fc8]: CNodeCap: Illegal Operation attempted.>>[0m
+Starting test 13: SYSCALL0017
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/54 T0xffffff8007fd9400 "sel4test-driver" @4050dc]: CNodeCap: Illegal Operation attempted.>>[0m
+Starting test 14: SYSCALL0018
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/765 T0xffffff8007fd9400 "sel4test-driver" @40518c]: Cannot invoke cnode capabilities in the first phase of an invocation>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/765 T0xffffff8007fd9400 "sel4test-driver" @40518c]: Cannot invoke cnode capabilities in the first phase of an invocation>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/765 T0xffffff8007fd9400 "sel4test-driver" @40518c]: Cannot invoke cnode capabilities in the first phase of an invocation>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/765 T0xffffff8007fd9400 "sel4test-driver" @40518c]: Cannot invoke cnode capabilities in the first phase of an invocation>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/765 T0xffffff8007fd9400 "sel4test-driver" @40518c]: Cannot invoke cnode capabilities in the first phase of an invocation>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/765 T0xffffff8007fd9400 "sel4test-driver" @40518c]: Cannot invoke cnode capabilities in the first phase of an invocation>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/765 T0xffffff8007fd9400 "sel4test-driver" @40518c]: Cannot invoke cnode capabilities in the first phase of an invocation>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/765 T0xffffff8007fd9400 "sel4test-driver" @40518c]: Cannot invoke cnode capabilities in the first phase of an invocation>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/765 T0xffffff8007fd9400 "sel4test-driver" @40518c]: Cannot invoke cnode capabilities in the first phase of an invocation>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/765 T0xffffff8007fd9400 "sel4test-driver" @40518c]: Cannot invoke cnode capabilities in the first phase of an invocation>>[0m
+Starting test 15: TIMER0001
+Starting test 16: TIMER0002
+Starting test 17: BIND0001
+Running test BIND0001 (Test that a bound tcb waiting on a sync endpoint receives normal sync ipc and notification notifications.)
+Test BIND0001 passed
+Starting test 18: BIND0002
+Running test BIND0002 (Test that a bound tcb waiting on its bound notification recieves notifications)
+Test BIND0002 passed
+Starting test 19: BIND0003
+Running test BIND0003 (Test IPC ordering 1) bound tcb waits on bound notification 2, true) another tcb sends a message)
+Test BIND0003 passed
+Starting test 20: BIND0004
+Running test BIND0004 (Test IPC ordering 2) bound tcb waits on bound notification 1, true) another tcb sends a message)
+Test BIND0004 passed
+Starting test 21: BIND005
+Running test BIND005 (Test passing thread notification binding with no scheduling context)
+Test BIND005 passed
+Starting test 22: BIND006
+Running test BIND006 (Test passing thread notification binding with a scheduling context)
+Test BIND006 passed
+Starting test 23: CACHEFLUSH0001
+Running test CACHEFLUSH0001 (Test a cache maintenance on pages)
+Test CACHEFLUSH0001 passed
+Starting test 24: CACHEFLUSH0002
+Running test CACHEFLUSH0002 (Test a cache maintenance on page directories)
+Test CACHEFLUSH0002 passed
+Starting test 25: CACHEFLUSH0003
+Running test CACHEFLUSH0003 (Test that cache maintenance can be done on large pages)
+Test CACHEFLUSH0003 passed
+Starting test 26: CACHEFLUSH0004
+Running test CACHEFLUSH0004 (Test that mapping a frame uncached doesn't see stale data after retype)
+Test CACHEFLUSH0004 passed
+Starting test 27: CACHEFLUSH0005
+Running test CACHEFLUSH0005 (Test that cache maintenance outside the kernel window is disallowed)
+Test CACHEFLUSH0005 passed
+Starting test 28: CACHEFLUSH0006
+Running test CACHEFLUSH0006 (Test cache maintenance on invalid mappings)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeARMFrameInvocation/1742 T0xffffff800044cc00 "30" @40b758]: Page Flush: Frame is not mapped.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeARMFrameInvocation/1742 T0xffffff800044cc00 "30" @40b758]: Page Flush: Frame is not mapped.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeARMFrameInvocation/1742 T0xffffff800044cc00 "30" @40b758]: Page Flush: Frame is not mapped.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeARMFrameInvocation/1742 T0xffffff800044cc00 "30" @40b758]: Page Flush: Frame is not mapped.>>[0m
+Test CACHEFLUSH0006 passed
+Starting test 29: CACHEFLUSH0007
+Running test CACHEFLUSH0007 (Test cache maintenance on kernel-only mappings)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeARMVSpaceRootInvocation/1502 T0xffffff800044cc00 "30" @40b758]: ARMVSpaceInvalidate_Data: Cannot call on mapping without write rights.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeARMFrameInvocation/1803 T0xffffff800044cc00 "30" @40b758]: ARMPageInvalidate_Data: Cannot call on mapping without write rights.>>[0m
+Test CACHEFLUSH0007 passed
+Starting test 30: CACHEFLUSH0008
+Running test CACHEFLUSH0008 (Test cache maintenance on read-write mappings)
+Test CACHEFLUSH0008 passed
+Starting test 31: CACHEFLUSH0009
+Running test CACHEFLUSH0009 (Test cache maintenance on read-only mappings)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeARMVSpaceRootInvocation/1502 T0xffffff800044cc00 "30" @40b758]: ARMVSpaceInvalidate_Data: Cannot call on mapping without write rights.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeARMFrameInvocation/1803 T0xffffff800044cc00 "30" @40b758]: ARMPageInvalidate_Data: Cannot call on mapping without write rights.>>[0m
+Test CACHEFLUSH0009 passed
+Starting test 32: CACHEOPS0001
+Running test CACHEOPS0001 (Test that user-space cache-maintenance instructions fault iff the kernel disallows them)
+Test CACHEOPS0001 passed
+Starting test 33: CANCEL_BADGED_SENDS_0001
+Running test CANCEL_BADGED_SENDS_0001 (Basic endpoint cancelBadgedSends testing.)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008a9c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #210.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #279.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #328.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #390.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #452.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #500.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #557.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #615.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #798.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f58400 "child of: '30'" @416db8]: Attempted to invoke a null cap #737.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f58c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #921.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f7e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #984.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000912400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1023.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000912c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1087.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000937400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1150.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000937c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1201.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1262.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1330.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000983400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1376.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000983c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1562.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009a9400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1623.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009a9c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1688.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009cf400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1741.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009cfc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1801.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e3c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1851.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e08400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1912.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e08c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1971.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2029.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2080.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e54400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2151.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e54c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2330.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e79400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2393.>>[0m
+Test CANCEL_BADGED_SENDS_0001 passed
+Starting test 34: CANCEL_BADGED_SENDS_0002
+Running test CANCEL_BADGED_SENDS_0002 (cancelBadgedSends deletes caps)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1755.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1755.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009bfc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1798.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1755.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009bfc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1798.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1856.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1755.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009bfc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1798.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1856.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1916.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1755.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009bfc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1798.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1856.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1916.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0a400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1963.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1755.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009bfc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1798.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1856.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1916.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0a400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1963.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0ac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2021.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1755.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009bfc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1798.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1856.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1916.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0a400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1963.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0ac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2021.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2f400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2205.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1755.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009bfc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1798.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1856.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1916.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0a400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1963.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0ac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2021.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2f400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2205.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2fc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2256.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1755.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009bfc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1798.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1856.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1916.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0a400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1963.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0ac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2021.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2f400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2205.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2fc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2256.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e55400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2317.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1755.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009bfc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1798.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1856.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1916.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0a400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1963.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0ac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2021.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2f400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2205.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2fc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2256.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e55400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2317.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e55c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2367.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1755.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009bfc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1798.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1856.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1916.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0a400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1963.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0ac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2021.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2f400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2205.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2fc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2256.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e55400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2317.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e55c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2367.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e7b400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2429.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008be400 "child of: '30'" @416db8]: Attempted to invoke a null cap #281.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008bec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #329.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #388.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #448.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0d400 "child of: '30'" @416db8]: Attempted to invoke a null cap #489.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f0dc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #664.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33400 "child of: '30'" @416db8]: Attempted to invoke a null cap #726.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f33c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #784.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59400 "child of: '30'" @416db8]: Attempted to invoke a null cap #836.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f59c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #897.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007f6ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #946.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913400 "child of: '30'" @416db8]: Attempted to invoke a null cap #998.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000913c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1180.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1242.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000938c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1291.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095e400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1356.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff800095ec00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1400.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1458.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8000984c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1511.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aa400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1571.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009aac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1755.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009bfc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1798.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1856.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80009e4c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #1916.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0a400 "child of: '30'" @416db8]: Attempted to invoke a null cap #1963.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e0ac00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2021.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2f400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2205.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e2fc00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2256.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e55400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2317.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e55c00 "child of: '30'" @416db8]: Attempted to invoke a null cap #2367.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e7b400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2429.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff8007e8f400 "child of: '30'" @416db8]: Attempted to invoke a null cap #2486.>>[0m
+Test CANCEL_BADGED_SENDS_0002 passed
+Starting test 35: CNODEOP0001
+Running test CNODEOP0001 (Basic seL4_CNode_Copy() testing)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+Test CNODEOP0001 passed
+Starting test 36: CNODEOP0002
+Running test CNODEOP0002 (Basic seL4_CNode_Delete() testing)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+Test CNODEOP0002 passed
+Starting test 37: CNODEOP0003
+Running test CNODEOP0003 (Basic seL4_CNode_Mint() testing)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+Test CNODEOP0003 passed
+Starting test 38: CNODEOP0004
+Running test CNODEOP0004 (Basic seL4_CNode_Move() testing)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+Test CNODEOP0004 passed
+Starting test 39: CNODEOP0005
+Running test CNODEOP0005 (Basic seL4_CNode_Mutate() testing)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+Test CNODEOP0005 passed
+Starting test 40: CNODEOP0006
+Running test CNODEOP0006 (Basic seL4_CNode_CancelBadgedSends() testing)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/224 T0xffffff800044cc00 "30" @400808]: CNode CancelBadgedSends: Target cap invalid.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+Test CNODEOP0006 passed
+Starting test 41: CNODEOP0007
+Running test CNODEOP0007 (Basic seL4_CNode_Revoke() testing)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+Test CNODEOP0007 passed
+Starting test 42: CNODEOP0008
+Running test CNODEOP0008 (Basic seL4_CNode_Rotate() testing)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/266 T0xffffff800044cc00 "30" @400808]: CNode Rotate: Pivot slot the same as source or dest slot.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/95 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Destination not empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+Test CNODEOP0008 passed
+Starting test 43: CSPACE0001
+Running test CSPACE0001 (Test full cspace resolution)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #0.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #1.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #2.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #3.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #4.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #5.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #7.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #8.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #9.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #10.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #11.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #12.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #13.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #14.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #15.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #16.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #17.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #18.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #19.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #20.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #21.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #22.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #23.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #24.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #25.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #26.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #27.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #28.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #29.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #30.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #31.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #32.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #33.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #34.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #35.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #36.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #37.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #38.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #39.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #40.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #41.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #42.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #43.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #44.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #45.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #46.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #47.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #48.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #49.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #50.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #51.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #52.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #53.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #54.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #55.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #56.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #57.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #58.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #59.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #60.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #61.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #62.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #63.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236517204.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236517207.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236517201.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236517213.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236517189.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236517237.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236517141.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236517333.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236516949.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236517717.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236516181.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236519253.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236513109.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236525397.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236500821.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236549973.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236451669.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236648277.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691236255061.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691237041493.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691235468629.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691238614357.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691232322901.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691244905813.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691219739989.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691270071637.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691169408341.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691370734933.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914690968081749.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914691773388117.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914690162775381.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914693384000853.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914686941549909.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914699826451797.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914674056648021.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914725596255573.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914622517040469.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914828675470677.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148914416358610261.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148915240992331093.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148913591724889429.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148916890259772757.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148910293190006101.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148923487329539413.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148897099050472789.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148949875608606037.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148844322492339541.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6149055428724872533.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6148633216259806549.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6149477641189938517.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6147788791329674581.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6151166491050202453.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6144411091609146709.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6157921890491258197.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6130900292727035221.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6184943488255481173.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6076857097198589269.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6293029879312373077.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #5860684315084805461.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #6725375443539940693.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #4995993186629670229.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #8454757700450211157.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #1537228672809129301.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/667 T0xffffff80008afc00 "child of: '30'" @413fec]: Attempted to invoke a null cap #15372286728091293013.>>[0m
+Test CSPACE0001 passed
+Starting test 44: DOMAINS0001
+Running test DOMAINS0001 (Change domain successfully())
+Test DOMAINS0001 passed
+Starting test 45: DOMAINS0002
+Running test DOMAINS0002 (Try non-existant domain())
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeDomainSetSetInvocation/36 T0xffffff800044cc00 "30" @415934]: Domain Configure: invalid domain (11 >= 1).>>[0m
+Test DOMAINS0002 passed
+Starting test 46: DOMAINS0003
+Running test DOMAINS0003 (Invoke non-domain cap())
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeTCBInvocation/950 T0xffffff800044cc00 "30" @415934]: TCB: Illegal operation.>>[0m
+Test DOMAINS0003 passed
+Starting test 47: DOMAINS0004
+Running test DOMAINS0004 (Run threads in domains())
+Test DOMAINS0004 passed
+Starting test 48: FPU0000
+Running test FPU0000 (Ensure that simple FPU operations work)
+Test FPU0000 passed
+Starting test 49: FPU0001
+Running test FPU0001 (Ensure multiple threads can use FPU simultaneously)
+Test FPU0001 passed
+Starting test 50: FPU0003
+Running test FPU0003 (Test seL4_TCB_SetFlags)
+Test FPU0003 passed
+Starting test 51: FPU0004
+Running test FPU0004 (Test disabling and re-enabling FPU)
+Test FPU0004 passed
+Starting test 52: FRAMEDIPC0001
+Running test FRAMEDIPC0001 (Test that we cannot create a thread with an IPC buffer that is a frame)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @4237c4]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [checkValidIPCBuffer/741 T0xffffff800044cc00 "30" @4237c4]: IPC Buffer is an invalid cap.>>[0m
+Test FRAMEDIPC0001 passed
+Starting test 53: FRAMEDIPC0002
+Running test FRAMEDIPC0002 (Test that we cannot switch a threads IPC buffer to a device frame)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff800044cc00 "30" @4237c4]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [checkValidIPCBuffer/741 T0xffffff800044cc00 "30" @4237c4]: IPC Buffer is an invalid cap.>>[0m
+Test FRAMEDIPC0002 passed
+Starting test 54: FRAMEDIPC0003
+Running test FRAMEDIPC0003 (Test that deleting a frame cap unmaps the frame)
+Test FRAMEDIPC0003 passed
+Starting test 55: FRAMEEXPORTS0001
+Running test FRAMEEXPORTS0001 (Test that we can access all exported frames)
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 2097152, error 1
+vka_alloc_object_at_maybe_dev@object.h:57 Failed to allocate object of size 4096, error 1
+Test FRAMEEXPORTS0001 passed
+Starting test 56: FRAMEXN0001
+Running test FRAMEXN0001 (Test that we can map a small frame XN)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedContext_Bind/100 T0xffffff800044cc00 "30" @4237c4]: SchedContext_Bind: sched context already bound.>>[0m
+Test FRAMEXN0001 passed
+Starting test 57: FRAMEXN0002
+Running test FRAMEXN0002 (Test that we can map a large frame XN)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedContext_Bind/100 T0xffffff800044cc00 "30" @4237c4]: SchedContext_Bind: sched context already bound.>>[0m
+Test FRAMEXN0002 passed
+Starting test 58: INTERRUPT0002
+Running test INTERRUPT0002 (Test interrupts with scheduling context donation from notification object)
+Test INTERRUPT0002 passed
+Starting test 59: INTERRUPT0003
+Running test INTERRUPT0003 (Test interrupts with scheduling context donation from notification object and without (two clients))
+Test INTERRUPT0003 passed
+Starting test 60: INTERRUPT0004
+Running test INTERRUPT0004 (Test interrupts with no scheduling context at all)
+Test INTERRUPT0004 passed
+Starting test 61: INTERRUPT0005
+Running test INTERRUPT0005 (Test the same scheduling context cannot be loaned to different threads)
+Test INTERRUPT0005 passed
+Starting test 62: INTERRUPT0006
+Running test INTERRUPT0006 (Test interrupts after deleting scheduling context bound to notification)
+Test INTERRUPT0006 passed
+Starting test 63: IPC0001
+Running test IPC0001 (Test SMP seL4_Send + seL4_Recv)
+Test IPC0001 passed
+Starting test 64: IPC0002
+Running test IPC0002 (Test SMP seL4_Call + seL4_ReplyRecv)
+Test IPC0002 passed
+Starting test 65: IPC0003
+Running test IPC0003 (Test SMP seL4_Send + seL4_Reply + seL4_Recv)
+Test IPC0003 passed
+Starting test 66: IPC0004
+Running test IPC0004 (Test seL4_NBSend + seL4_Recv)
+Test IPC0004 passed
+Starting test 67: IPC0010
+Running test IPC0010 (Test suspending an IPC mid-Call())
+Test IPC0010 passed
+Starting test 68: IPC0011
+Running test IPC0011 (Client-server inheritance: slowpath, same prio)
+Test IPC0011 passed
+Starting test 69: IPC0012
+Running test IPC0012 (Client-server inheritance: slowpath, client higher prio)
+Test IPC0012 passed
+Starting test 70: IPC0013
+Running test IPC0013 (Client-server inheritance: slowpath, client lower prio)
+Test IPC0013 passed
+Starting test 71: IPC0014
+Running test IPC0014 (Client-server inheritance: fastpath, client higher prio)
+Test IPC0014 passed
+Starting test 72: IPC0015
+Running test IPC0015 (Client-server inheritance: fastpath, client same prio)
+Test IPC0015 passed
+Starting test 73: IPC0016
+Running test IPC0016 (Test reply returns scheduling context)
+Test IPC0016 passed
+Starting test 74: IPC0017
+Running test IPC0017 (Test seL4_Send/seL4_NBSend to a server with no scheduling context)
+Test IPC0017 passed
+Starting test 75: IPC0018
+Running test IPC0018 (Test receive from a client with no scheduling context)
+Test IPC0018 passed
+Starting test 76: IPC0019
+Running test IPC0019 (Test deleteing the scheduling context while a client is sending on an endpoint)
+Test IPC0019 passed
+Starting test 77: IPC0020
+Running test IPC0020 (test deleting a scheduling context while the client is waiting on an endpoint)
+Test IPC0020 passed
+Starting test 78: IPC0021
+Running test IPC0021 (Test fault handler on donated scheduling context)
+Test IPC0021 passed
+Starting test 79: IPC0022
+Running test IPC0022 (Test stack spawning server with scheduling context donation)
+Test IPC0022 passed
+Starting test 80: IPC0023
+Running test IPC0023 (Test deleting the scheduling context tracked in a reply cap)
+Test IPC0023 passed
+Starting test 81: IPC0024
+Running test IPC0024 (Test deleting the reply cap in the scheduling context)
+Test IPC0024 passed
+Starting test 82: IPC0025
+Running test IPC0025 (Test seL4_nbsendrecv + seL4_nbsendrecv)
+Test IPC0025 passed
+Starting test 83: IPC0026
+Running test IPC0026 (Test interas seL4_nbsendrecv + seL4_nbsendrecv)
+Test IPC0026 passed
+Starting test 84: IPC0027
+Running test IPC0027 (Test sched donation to low prio server)
+Test IPC0027 passed
+Starting test 85: IPC1001
+Running test IPC1001 (Test SMP inter-AS seL4_Send + seL4_Recv)
+Test IPC1001 passed
+Starting test 86: IPC1002
+Running test IPC1002 (Test SMP inter-AS seL4_Call + seL4_ReplyRecv)
+Test IPC1002 passed
+Starting test 87: IPC1003
+Running test IPC1003 (Test SMP inter-AS seL4_Send + seL4_Reply + seL4_Recv)
+Test IPC1003 passed
+Starting test 88: IPC1004
+Running test IPC1004 (Test inter-AS seL4_NBSend + seL4_Recv)
+Test IPC1004 passed
+Starting test 89: IPCRIGHTS0001
+Running test IPCRIGHTS0001 (seL4_Send needs write)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/680 T0xffffff800044cc00 "30" @441cb0]: Attempted to invoke a read-only endpoint cap #210.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeInvocation/680 T0xffffff800044cc00 "30" @441cb0]: Attempted to invoke a read-only endpoint cap #210.>>[0m
+Test IPCRIGHTS0001 passed
+Starting test 90: IPCRIGHTS0002
+Running test IPCRIGHTS0002 (seL4_Recv needs read)
+Test IPCRIGHTS0002 passed
+Starting test 91: IPCRIGHTS0003
+Running test IPCRIGHTS0003 (seL4_Send with caps needs grant)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff80008a9c00 "child of: '30'" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeCNodeInvocation/107 T0xffffff80008a9c00 "child of: '30'" @400808]: CNode Copy/Mint/Move/Mutate: Source slot invalid or empty.>>[0m
+Test IPCRIGHTS0003 passed
+Starting test 92: NBWAIT0001
+Running test NBWAIT0001 (Test seL4_NBRecv)
+Test NBWAIT0001 passed
+Starting test 93: PAGEFAULT0001
+Running test PAGEFAULT0001 (Test read page fault)
+Test PAGEFAULT0001 passed
+Starting test 94: PAGEFAULT0002
+Running test PAGEFAULT0002 (Test write page fault)
+Test PAGEFAULT0002 passed
+Starting test 95: PAGEFAULT0003
+Running test PAGEFAULT0003 (Test execute page fault)
+Test PAGEFAULT0003 passed
+Starting test 96: PAGEFAULT0004
+Running test PAGEFAULT0004 (Test unknown system call)
+Test PAGEFAULT0004 passed
+Starting test 97: PAGEFAULT0005
+Running test PAGEFAULT0005 (Test undefined instruction)
+Test PAGEFAULT0005 passed
+Starting test 98: PAGEFAULT1001
+Running test PAGEFAULT1001 (Test read page fault (inter-AS))
+Test PAGEFAULT1001 passed
+Starting test 99: PAGEFAULT1002
+Running test PAGEFAULT1002 (Test write page fault (inter-AS))
+Test PAGEFAULT1002 passed
+Starting test 100: PAGEFAULT1003
+Running test PAGEFAULT1003 (Test execute page fault (inter-AS))
+Test PAGEFAULT1003 passed
+Starting test 101: PAGEFAULT1004
+Running test PAGEFAULT1004 (Test unknown system call (inter-AS))
+Test PAGEFAULT1004 passed
+Starting test 102: PREEMPT_REVOKE
+Running test PREEMPT_REVOKE (Test preemption path in revoke)
+Test PREEMPT_REVOKE passed
+Starting test 103: PT0001
+Running test PT0001 (Fun with page tables on ARM)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeARMFrameInvocation/1688 T0xffffff800044cc00 "30" @44b1ec]: ARMPageMap: Attempting to map frame into multiple addresses>>[0m
+clear_entries_mid@vspace_internal.h:169 Cannot clear reserved entries mid level
+Test PT0001 passed
+Starting test 104: REGRESSIONS0001
+Running test REGRESSIONS0001 (Ensure WriteRegisters functions correctly)
+Test REGRESSIONS0001 passed
+Starting test 105: REGRESSIONS0002
+Running test REGRESSIONS0002 (Test the load-exclusive monitor is cleared on context switch)
+Test REGRESSIONS0002 passed
+Starting test 106: RETYPE0000
+Running test RETYPE0000 (Retype test)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/145 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Number of requested objects (0) too small or large.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/153 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Requested destination window overruns size of node.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/137 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Destination node offset #4 too large.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/165 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Slot #0 in destination window non-empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/165 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Slot #1 in destination window non-empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/165 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Slot #2 in destination window non-empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/165 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Slot #3 in destination window non-empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/145 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Number of requested objects (18446744071562067968) too small or large.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/153 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Requested destination window overruns size of node.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/165 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Slot #0 in destination window non-empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/165 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Slot #1 in destination window non-empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/165 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Slot #2 in destination window non-empty.>>[0m
+Test RETYPE0000 passed
+Starting test 107: RETYPE0001
+Running test RETYPE0001 (Incremental retype test)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/80 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Invalid object size.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/80 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Invalid object size.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/80 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Invalid object size.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/80 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Invalid object size.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/80 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Invalid object size.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/80 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Invalid object size.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 140737488355328 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 70368744177664 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 35184372088832 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 17592186044416 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 8796093022208 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 4398046511104 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 2199023255552 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 1099511627776 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 549755813888 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 274877906944 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 137438953472 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 68719476736 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 34359738368 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 17179869184 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 8589934592 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 4294967296 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 2147483648 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 1073741824 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 536870912 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 268435456 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 134217728 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 67108864 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 33554432 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 16777216 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 8388608 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 4194304 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 2097152 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 1048576 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 524288 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 262144 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 131072 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 65536 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 32768 bytes needed, 8192 bytes available).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 16384 bytes needed, 8192 bytes available).>>[0m
+Test RETYPE0001 passed
+Starting test 108: RETYPE0002
+Running test RETYPE0002 (Incremental retype test #2)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/145 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Number of requested objects (1048576) too small or large.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/165 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Slot #103 in destination window non-empty.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeUntypedInvocation/204 T0xffffff800044cc00 "30" @427a74]: Untyped Retype: Insufficient memory (1 * 4096 bytes needed, 0 bytes available).>>[0m
+Test RETYPE0002 passed
+Starting test 109: SCHED0000
+Running test SCHED0000 (Test suspending and resuming a thread (flaky))
+Test SCHED0000 passed
+Starting test 110: SCHED0002
+Running test SCHED0002 (Test resuming ourselves)
+Test SCHED0002 passed
+Starting test 111: SCHED0003
+Running test SCHED0003 (Test TCB suspend/resume)
+Test SCHED0003 passed
+Starting test 112: SCHED0004
+Running test SCHED0004 (Test threads at all priorities)
+Test SCHED0004 passed
+Starting test 113: SCHED0005
+Running test SCHED0005 (Test set priority)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSetPriority/1243 T0xffffff80008be400 "child of: '30'" @461d48]: TCB SetPriority: Requested priority 253 too high (max 251).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSetPriority/1243 T0xffffff80008a9c00 "child of: '30'" @461d48]: TCB SetPriority: Requested priority 250 too high (max 249).>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSetMCPriority/1287 T0xffffff80008a9c00 "child of: '30'" @461d48]: TCB SetMCPriority: Requested maximum controlled priority 253 too high (max 249).>>[0m
+Test SCHED0005 passed
+Starting test 114: SCHED0007
+Running test SCHED0007 (Test IPC priorities)
+Test SCHED0007 passed
+Starting test 115: SCHED0008
+Running test SCHED0008 (Test changing prio while in endpoint queues results in correct message order)
+Test SCHED0008 passed
+Starting test 116: SCHED0009
+Running test SCHED0009 (Test ordered ipc on reply wait fastpath)
+Test SCHED0009 passed
+Starting test 117: SCHED0010
+Running test SCHED0010 (Test resuming a thread with empty or missing scheduling context)
+Test SCHED0010 passed
+Starting test 118: SCHED0011
+Running test SCHED0011 (Test scheduler accuracy)
+Test SCHED0011 passed
+Starting test 119: SCHED0012
+Running test SCHED0012 (Test one periodic thread)
+Tick
+Tock 1
+Tick
+Tock 2
+Tick
+Tock 3
+Tick
+Tock 4
+Tick
+Test SCHED0012 passed
+Starting test 120: SCHED0013
+Running test SCHED0013 (Test two periodic threads)
+Tick
+Tick
+Tick
+Tick
+Tick
+Test SCHED0013 passed
+Starting test 121: SCHED0014
+Running test SCHED0014 (Test periodic thread ordering)
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Tick
+Test SCHED0014 passed
+Starting test 122: SCHED0016
+Running test SCHED0016 (Test resume cannot be used to exceed budget)
+Hello
+Test SCHED0016 passed
+Starting test 123: SCHED0017
+Running test SCHED0017 (Test seL4_SchedContext_YieldTo errors)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedContext_YieldTo/235 T0xffffff800044cc00 "30" @461d48]: SchedContext_YieldTo: cannot seL4_SchedContext_YieldTo on self>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedContext_YieldTo/227 T0xffffff800044cc00 "30" @461d48]: SchedContext_YieldTo: cannot yield to an inactive sched context>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedContext_YieldTo/241 T0xffffff80008a9c00 "child of: '30'" @461d48]: SchedContext_YieldTo: insufficient mcp (0) to yield to a thread with prio (254)>>[0m
+Test SCHED0017 passed
+Starting test 124: SCHED0018
+Running test SCHED0018 (Test clean up cases after seL4_SchedContext_YieldTo)
+Test SCHED0018 passed
+Starting test 125: SCHED0019
+Running test SCHED0019 (Test seL4_SchedContext_YieldTo)
+Test SCHED0019 passed
+Starting test 126: SCHED0020
+Running test SCHED0020 (test set prio to a higher prio runs higher prio thread)
+Test SCHED0020 passed
+Starting test 127: SCHED0021
+Running test SCHED0021 (Test for pre-emption during running of many threads with equal prio)
+Test SCHED0021 passed
+Starting test 128: SCHED_CONTEXT_0001
+Running test SCHED_CONTEXT_0001 (Test api_sched_ctrl_configure)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedControl_ConfigureFlags/147 T0xffffff800044cc00 "30" @450198]: SchedControl_ConfigureFlags: target cap not a scheduling context cap>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedControl_ConfigureFlags/122 T0xffffff800044cc00 "30" @450198]: SchedControl_ConfigureFlags: budget out of range.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedControl_ConfigureFlags/122 T0xffffff800044cc00 "30" @450198]: SchedControl_ConfigureFlags: budget out of range.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedControl_ConfigureFlags/138 T0xffffff800044cc00 "30" @450198]: SchedControl_ConfigureFlags: budget must be <= period>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedControl_ConfigureFlags/122 T0xffffff800044cc00 "30" @450198]: SchedControl_ConfigureFlags: budget out of range.>>[0m
+Test SCHED_CONTEXT_0001 passed
+Starting test 129: SCHED_CONTEXT_0002
+Running test SCHED_CONTEXT_0002 (Test reconfiguring a thread)
+Test SCHED_CONTEXT_0002 passed
+Starting test 130: SCHED_CONTEXT_0003
+Running test SCHED_CONTEXT_0003 (Basic api_sc_bind/UnbindObject testing)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedContext_Bind/132 T0xffffff800044cc00 "30" @450198]: SchedContext_Bind: invalid cap.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedContext_Bind/100 T0xffffff800044cc00 "30" @450198]: SchedContext_Bind: sched context already bound.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedContext_Bind/120 T0xffffff800044cc00 "30" @450198]: SchedContext_Bind: sched context already bound.>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedContext_UnbindObject/60 T0xffffff800044cc00 "30" @450198]: SchedContext_Unbind: invalid cap>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedContext_UnbindObject/53 T0xffffff800044cc00 "30" @450198]: SchedContext UnbindObject: object not bound>>[0m
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedContext_UnbindObject/41 T0xffffff800044cc00 "30" @450198]: SchedContext UnbindObject: object not bound>>[0m
+Test SCHED_CONTEXT_0003 passed
+Starting test 131: SCHED_CONTEXT_0005
+Running test SCHED_CONTEXT_0005 (Test deleting a scheduling context prevents the bound tcb from running)
+Sleep....
+Awake
+Sleep....
+Awake
+Test SCHED_CONTEXT_0005 passed
+Starting test 132: SCHED_CONTEXT_0006
+Running test SCHED_CONTEXT_0006 (Test deleting a tcb running on a notifications scheduling context returns it)
+Test SCHED_CONTEXT_0006 passed
+Starting test 133: SCHED_CONTEXT_0007
+Running test SCHED_CONTEXT_0007 (test resuming a passive thread and binding scheduling context)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSchedContext_Bind/100 T0xffffff800044cc00 "30" @450198]: SchedContext_Bind: sched context already bound.>>[0m
+Test SCHED_CONTEXT_0007 passed
+Starting test 134: SCHED_CONTEXT_0008
+Running test SCHED_CONTEXT_0008 (Test deleting a tcb running on donated sc)
+Test SCHED_CONTEXT_0008 passed
+Starting test 135: SCHED_CONTEXT_0009
+Running test SCHED_CONTEXT_0009 (Test scheduling context goes to caller if reply cap deleted)
+Waiting for clientTest SCHED_CONTEXT_0009 passed
+Starting test 136: SCHED_CONTEXT_0010
+Running test SCHED_CONTEXT_0010 (Test unbinding scheduling context from server)
+Waiting for clientTest SCHED_CONTEXT_0010 passed
+Starting test 137: SCHED_CONTEXT_0011
+Running test SCHED_CONTEXT_0011 (Test revoking a reply on a call chain returns scheduling context along chain)
+Test SCHED_CONTEXT_0011 passed
+Starting test 138: SCHED_CONTEXT_0012
+Running test SCHED_CONTEXT_0012 (Test revoking a reply on a call chain unorderd)
+Test SCHED_CONTEXT_0012 passed
+Starting test 139: SCHED_CONTEXT_0013
+Running test SCHED_CONTEXT_0013 (Test revoking a scheduling context on a call chain)
+Test SCHED_CONTEXT_0013 passed
+Starting test 140: SERSERV_CLIENT_001
+Running test SERSERV_CLIENT_001 (Connect from client threads)
+Test SERSERV_CLIENT_001 passed
+Starting test 141: SERSERV_CLIENT_002
+Running test SERSERV_CLIENT_002 (Printf from client threads)
+[0m[33mHello, world!
+[0mTest SERSERV_CLIENT_002 passed
+Starting test 142: SERSERV_CLIENT_003
+Running test SERSERV_CLIENT_003 (Write from client threads)
+[0m[33mHello, world!
+[0mTest SERSERV_CLIENT_003 passed
+Starting test 143: SERSERV_CLIENT_004
+Running test SERSERV_CLIENT_004 (Printf, then write, then reset connection, and Printf, then write again, from client threads)
+[0m[33mHello, world!
+[0m[0m[33mHello, world!
+[0m[0m[34mHello, world!
+[0m[0m[34mHello, world!
+[0mTest SERSERV_CLIENT_004 passed
+Starting test 144: SERSERV_CLIENT_005
+Running test SERSERV_CLIENT_005 (Connect, then disconnect from server on all threads, then kill server from parent thread)
+Test SERSERV_CLIENT_005 passed
+Starting test 145: SERSERV_CLI_PROC_001
+Running test SERSERV_CLI_PROC_001 (Connect to server from a client in another VSpace and CSpace)
+Test SERSERV_CLI_PROC_001 passed
+Starting test 146: SERSERV_CLI_PROC_002
+Running test SERSERV_CLI_PROC_002 (Connect to server and printf(, true), from a client in another VSpace and CSpace)
+[0m[33mHello, world!
+[0mTest SERSERV_CLI_PROC_002 passed
+Starting test 147: SERSERV_CLI_PROC_003
+Running test SERSERV_CLI_PROC_003 (Connect to server and write(, true), from a client in another VSpace and CSpace)
+[0m[33mHello, world!
+[0mTest SERSERV_CLI_PROC_003 passed
+Starting test 148: SERSERV_CLI_PROC_004
+Running test SERSERV_CLI_PROC_004 (Connect to server, printf(), write(, true), then disconnect, then reconnect and printf() and write() again, from clients in other VSpaces and CSpaces)
+[0m[33mHello, world!
+[0m[0m[33mHello, world!
+[0m[0m[34mHello, world!
+[0m[0m[34mHello, world!
+[0mTest SERSERV_CLI_PROC_004 passed
+Starting test 149: SERSERV_CLI_PROC_005
+Running test SERSERV_CLI_PROC_005 (Connect to server then disconnect on all clients (in different VSpace/CSpace containers), and finally kill the server from the parent)
+Test SERSERV_CLI_PROC_005 passed
+Starting test 150: SERSERV_PARENT_001
+Running test SERSERV_PARENT_001 (Serial server spawn test)
+Test SERSERV_PARENT_001 passed
+Starting test 151: SERSERV_PARENT_002
+Running test SERSERV_PARENT_002 (Test connecting to the server from a parent thread)
+Test SERSERV_PARENT_002 passed
+Starting test 152: SERSERV_PARENT_003
+Running test SERSERV_PARENT_003 (Printf() from a connected parent thread)
+[0m[33mHello, world!
+[0mTest SERSERV_PARENT_003 passed
+Starting test 153: SERSERV_PARENT_004
+Running test SERSERV_PARENT_004 (Write() from a connected parent thread)
+[0m[33mHello, world!
+[0mTest SERSERV_PARENT_004 passed
+Starting test 154: SERSERV_PARENT_005
+Running test SERSERV_PARENT_005 (Test printf() and write() from a parent thread when after a connection reset (disconnect/reconnect))
+[0m[33mHello, world!
+[0m[0m[33mHello, world!
+[0m[0m[33mHello, world!
+[0m[0m[33mHello, world!
+[0mTest SERSERV_PARENT_005 passed
+Starting test 155: SERSERV_PARENT_006
+Running test SERSERV_PARENT_006 (Kill the Server from the Parent thread)
+Test SERSERV_PARENT_006 passed
+Starting test 156: SERSERV_PARENT_007
+Running test SERSERV_PARENT_007 (Test a series of unexpected input values to spawn_thread)
+Test SERSERV_PARENT_007 passed
+Starting test 157: SERSERV_PARENT_008
+Running test SERSERV_PARENT_008 (Test a series of unexpected input values to connect())
+Test SERSERV_PARENT_008 passed
+Starting test 158: SERSERV_PARENT_009
+Running test SERSERV_PARENT_009 (Test a series of unexpected input values to printf())
+serial_server_printf@clientapi.c:178 Serserv Client: printf: NULL passed for required arguments.
+	Is connection handle valid?
+serial_server_printf@clientapi.c:178 Serserv Client: printf: NULL passed for required arguments.
+	Is connection handle valid?
+Test SERSERV_PARENT_009 passed
+Starting test 159: SERSERV_PARENT_010
+Running test SERSERV_PARENT_010 (Test a series of unexpected input values to write())
+serial_server_write@clientapi.c:221 Serserv Client: printf: NULL passed for required arguments.
+	Is connection handle valid?
+serial_server_write@clientapi.c:221 Serserv Client: printf: NULL passed for required arguments.
+	Is connection handle valid?
+Test SERSERV_PARENT_010 passed
+Starting test 160: SYNC001
+Running test SYNC001 (libsel4sync Test binary semaphores)
+Test SYNC001 passed
+Starting test 161: SYNC002
+Running test SYNC002 (libsel4sync Test semaphores)
+Test SYNC002 passed
+Starting test 162: SYNC003
+Running test SYNC003 (libsel4sync Test monitors)
+Test SYNC003 passed
+Starting test 163: SYNC004
+Running test SYNC004 (libsel4sync Test monitors - broadcast)
+Test SYNC004 passed
+Starting test 164: THREADS0004
+Running test THREADS0004 (seL4_TCB_Configure with a NULL CSpace should fail)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSetSpace/1581 T0xffffff800044cc00 "30" @47e584]: TCB SetSpace: Invalid CNode cap.>>[0m
+Test THREADS0004 passed
+Starting test 165: THREADS0005
+Running test THREADS0005 (seL4_TCB_SetSpace with a NULL CSpace should fail)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeSetSpace/1581 T0xffffff800044cc00 "30" @47e584]: TCB SetSpace: Invalid CNode cap.>>[0m
+Test THREADS0005 passed
+Starting test 166: TIMEOUTFAULT0001
+Running test TIMEOUTFAULT0001 (Test timeout fault)
+Test TIMEOUTFAULT0001 passed
+Starting test 167: TIMEOUTFAULT0002
+Running test TIMEOUTFAULT0002 (Handle a timeout fault in a server)
+Test TIMEOUTFAULT0002 passed
+Starting test 168: TIMEOUTFAULT0003
+Running test TIMEOUTFAULT0003 (Nested timeout fault)
+Test TIMEOUTFAULT0003 passed
+Starting test 169: TLB0001
+Running test TLB0001 (Test TLB flush of a non-current VSpace)
+Test TLB0001 passed
+Starting test 170: TLS0001
+Running test TLS0001 (Test root thread accessing __thread variables)
+Test TLS0001 passed
+Starting test 171: TLS0002
+Running test TLS0002 (Test multiple threads using __thread variables)
+Test TLS0002 passed
+Starting test 172: TLS0006
+Running test TLS0006 (sel4utils_thread with distinct TLS should not interfere)
+Test TLS0006 passed
+Starting test 173: TRIVIAL0000
+Running test TRIVIAL0000 (Ensure the test framework functions)
+Test TRIVIAL0000 passed
+Starting test 174: TRIVIAL0001
+Running test TRIVIAL0001 (Ensure the allocator works)
+Test TRIVIAL0001 passed
+Starting test 175: TRIVIAL0002
+Running test TRIVIAL0002 (Ensure the allocator works more than once)
+Test TRIVIAL0002 passed
+Starting test 176: VSPACE0000
+Running test VSPACE0000 (Test threads in different cspace/vspace)
+Test VSPACE0000 passed
+Starting test 177: VSPACE0001
+Running test VSPACE0001 (Test unmapping a page after deleting the PD)
+Test VSPACE0001 passed
+Starting test 178: VSPACE0002
+Running test VSPACE0002 (Test create ASID pool)
+Test VSPACE0002 passed
+Starting test 179: VSPACE0003
+Running test VSPACE0003 (Test create multiple ASID pools)
+Test VSPACE0003 passed
+Starting test 180: VSPACE0004
+Running test VSPACE0004 (Test running out of ASID pools)
+[0m[1m<<[0m[32mseL4(CPU 0)[0m[1m [decodeARMMMUInvocation/1869 T0xffffff800044cc00 "30" @4860d4]: ASIDControlMakePool: No unallocated pools found.>>[0m
+Test VSPACE0004 passed
+Starting test 181: VSPACE0005
+Running test VSPACE0005 (Test overassigning ASID pool)
+Test VSPACE0005 passed
+Starting test 182: VSPACE0006
+Running test VSPACE0006 (Test touching all available ASID pools)
+Test VSPACE0006 passed
+Starting test 184: Test all tests ran
+Test suite passed. 184 tests passed. 18 tests disabled.
+All is well in the universe
+
+

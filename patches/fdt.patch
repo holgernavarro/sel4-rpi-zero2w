@@ -1,0 +1,33 @@
+diff --git a/libplatsupport/src/fdt.c b/libplatsupport/src/fdt.c
+index c80dacf..eaa7fd5 100644
+--- a/libplatsupport/src/fdt.c
++++ b/libplatsupport/src/fdt.c
+@@ -146,15 +146,26 @@ int ps_fdt_walk_registers(ps_io_fdt_t *io_fdt, ps_fdt_cookie_t *cookie, reg_walk
+         if (parent_has_ranges) {
+             assert(num_parent_bus_address_cells != 0);
+             int parent_ranges_cells = parent_ranges_prop_len / sizeof(uint32_t);
+-            int num_ranges = parent_ranges_cells / (num_parent_bus_address_cells + num_address_cells + num_size_cells);
++            int range_stride = num_parent_bus_address_cells + num_address_cells + num_size_cells;
++            int num_ranges = parent_ranges_cells / range_stride;
+             for (int j = 0; j < num_ranges; j++) {
+-                const void *curr_range = (const void *)(&parent_ranges_prop[j]);
++                /* Each 'ranges' entry is range_stride cells wide, so index by
++                 * j * range_stride (not j). The previous &parent_ranges_prop[j]
++                 * read misaligned cells for every entry after the first, which
++                 * corrupted address translation on buses with more than one
++                 * 'ranges' entry (e.g. the BCM2837 /soc, which maps both the
++                 * peripheral window and the local interrupt controller). */
++                const void *curr_range = (const void *)(&parent_ranges_prop[j * range_stride]);
+                 uint64_t child_bus_addr = READ_CELL(num_address_cells, curr_range, 0);
+                 uint64_t parent_bus_addr = READ_CELL(num_parent_bus_address_cells, curr_range, num_address_cells);
+                 uint64_t range_length = READ_CELL(num_size_cells, curr_range, num_address_cells + num_parent_bus_address_cells);
+                 if (child_bus_addr <= curr_pmem.base_addr && child_bus_addr + range_length > curr_pmem.base_addr) {
+                     uint64_t offset = curr_pmem.base_addr - child_bus_addr;
+                     curr_pmem.base_addr = parent_bus_addr + offset;
++                    /* The first matching range wins; stop here so we never
++                     * re-translate an already-translated address against a
++                     * later range entry. */
++                    break;
+                 }
+             }
+         }
