@@ -43,7 +43,7 @@
 
 ## Install it on your board
 
-Follow these steps in order. At the end, your Zero 2 W runs the full seL4 test suite. The scripts work on macOS and Linux.
+Follow these steps in order. At the end, your Zero 2 W runs the full seL4 test suite. Tested on a Mac with Apple silicon. The scripts are written for macOS and Linux; Windows needs WSL 2, which has not been tested.
 
 ### 1. What you need
 

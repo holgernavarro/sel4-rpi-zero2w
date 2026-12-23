@@ -36,7 +36,10 @@ SHA256 = {
 }
 for name, want in SHA256.items():
     got = hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()
-    if got != want:
+    if got == want:
+        continue
+    if name != 'u-boot.bin':
         sys.exit(f'{name} differs from the tested version')
+    print('Note: u-boot.bin differs from the tested build. This can happen with another compiler version.')
 PY
 echo "OK. Copy everything in work/sdcard to the FAT32 partition of the microSD card."
