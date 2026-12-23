@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
+  <a href="#install-it-on-your-board">Install</a> ·
   <a href="docs/PORT.md">How it works</a> ·
   <a href="docs/HARDWARE.md">Hardware setup</a> ·
   <a href="results">Results</a>
@@ -41,37 +41,92 @@
 > [!NOTE]
 > Experimental and unofficial. The seL4 proofs do not cover this port.
 
-## Quick start
+## Install it on your board
 
-You need Docker, Python 3.9 or later, `curl` and `patch`. See [the hardware setup](docs/HARDWARE.md) for wiring and U-Boot.
+Follow these steps in order. At the end, your Zero 2 W runs the full seL4 test suite. The scripts work on macOS and Linux.
+
+### 1. What you need
+
+- Raspberry Pi Zero 2 W with a header, and its power supply
+- microSD card and a card reader
+- **3.3 V** USB serial adapter. A 5 V adapter can damage the board.
+- Docker, Python 3.9 or later, `git`, `curl` and `patch`
+
+### 2. Download everything
 
 ```sh
+git clone https://github.com/holgernavarro/sel4-rpi-zero2w.git
+cd sel4-rpi-zero2w
 docker pull trustworthysystems/sel4
 python3 scripts/fetch.py
-scripts/build.sh zero rpizero2w 1 ON ON all smp-mcs
-SERIAL_PORT=/dev/cu.usbserial-0001 python3 scripts/run_pi.py smp-mcs
 ```
 
-The image goes into RAM over the serial cable, so the microSD card is never written. When it works, the board says:
+### 3. Prepare the microSD card
+
+```sh
+scripts/sdcard.sh
+```
+
+This builds U-Boot and downloads the Raspberry Pi firmware. Format the card as **FAT32** with an MBR partition table, which erases it, and copy everything inside `work/sdcard` to it. You only do this once.
+
+### 4. Connect the serial cable
+
+| USB adapter | Zero 2 W |
+|---|---|
+| GND | Pin 6 |
+| RX | Pin 8 (GPIO 14) |
+| TX | Pin 10 (GPIO 15) |
+
+Put the card in the board, but leave the board off.
+
+### 5. Build seL4
+
+```sh
+scripts/build.sh zero rpizero2w 1 ON ON all smp-mcs
+```
+
+It prints `OK smp-mcs` when it finishes.
+
+### 6. Run it
+
+Find your adapter with `ls /dev/cu.usb*` on macOS or `ls /dev/ttyUSB*` on Linux, and use that name here:
+
+```sh
+SERIAL_PORT=/dev/ttyUSB0 python3 scripts/run_pi.py smp-mcs
+```
+
+When it says `Power-cycle the board now.`, turn the board on. The script sends seL4 over the cable, which takes about two and a half minutes, and starts it.
+
+### 7. Check that every test passed
+
+The last line should be:
 
 ```text
-Core 1 is up with logic id 1
-Core 2 is up with logic id 2
-Core 3 is up with logic id 3
-...
-Test suite passed. 193 tests passed. 9 tests disabled.
-All is well in the universe
+RESULT smp-mcs Test suite passed. 193 tests passed. 9 tests disabled.
 ```
 
-<details>
-<summary>Build the other configurations</summary>
+That is seL4 running on all four cores of your board. The full log is in `work/out/smp-mcs/`. You can compare it with [mine](results/sel4test/smp-mcs.txt).
 
-| Configuration | Command |
+<details>
+<summary>Run the other three configurations</summary>
+
+| Configuration | Build | Run, with `SERIAL_PORT` as in step 6 | Expected |
+|---|---|---|---|
+| One core | `scripts/build.sh zero rpizero2w 1 OFF OFF all mono` | `python3 scripts/run_pi.py mono` | 138 passed |
+| One core, MCS | `scripts/build.sh zero rpizero2w 1 ON OFF all mcs` | `python3 scripts/run_pi.py mcs` | 184 passed |
+| Four cores | `scripts/build.sh zero rpizero2w 1 OFF ON all smp` | `python3 scripts/run_pi.py smp` | 145 passed |
+
+</details>
+
+<details>
+<summary>If something goes wrong</summary>
+
+| Problem | Try this |
 |---|---|
-| One core | `scripts/build.sh zero rpizero2w 1 OFF OFF all mono` |
-| One core, MCS | `scripts/build.sh zero rpizero2w 1 ON OFF all mcs` |
-| Four cores | `scripts/build.sh zero rpizero2w 1 OFF ON all smp` |
-| Four cores, MCS | `scripts/build.sh zero rpizero2w 1 ON ON all smp-mcs` |
+| Nothing happens after you turn the board on | Swap RX and TX, and check GND. Check that the files are at the top level of the card. |
+| `unexpected board` | The card has a different U-Boot. Repeat step 3. |
+| `retry` messages while loading | Normal. The script sends that part again. |
+| The port is busy or missing | Close other serial programs. On Linux, your user may need the `dialout` group. |
 
 </details>
 
@@ -136,3 +191,5 @@ Built on the Raspberry Pi 3 port by the [seL4 project](https://github.com/seL4),
 Each patch keeps the license of the files it changes: GPL-2.0-only for the kernel and device trees, BSD-2-Clause for `seL4_tools` and `util_libs`. The scripts, tests and documentation are BSD-2-Clause, except the banner image. The texts are in `LICENSES/`.
 
 seL4 is a trademark of LF Projects, LLC. This project is not affiliated with or endorsed by the seL4 Foundation or Raspberry Pi Ltd.
+
+I used AI tools to find bugs and write the code needed to run seL4 on the Raspberry Pi Zero 2 W. All results come from my own board.

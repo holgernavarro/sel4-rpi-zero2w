@@ -19,9 +19,9 @@ def get(project):
     dest.mkdir(parents=True)
     sp.run(['tar', 'xzf', archive, '--strip-components=1', '-C', dest], check=True)
 
-if work.exists():
-    sys.exit('work/ already exists. Remove it to start again.')
-(work / 'dl').mkdir(parents=True)
+if (work / 'clean').exists():
+    sys.exit('The sources are already in work/. Remove work/clean and work/zero to start again.')
+(work / 'dl').mkdir(parents=True, exist_ok=True)
 with ThreadPoolExecutor(5) as pool:
     list(pool.map(get, ET.parse(root / 'sel4test-manifest.xml').findall('project')))
 shutil.copytree(work / 'clean', work / 'zero', symlinks=True)
