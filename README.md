@@ -167,7 +167,7 @@ The first timer test hung because the counter always read zero. The seL4 support
 device tree     timer ✅        plain RAM ❌
 ```
 
-QEMU describes only one address range, so the simulator never showed the problem. The Zero 2 W has two. The fix is in [`fdt.patch`](patches/fdt.patch), and [`tests/fdt_ranges.py`](tests/fdt_ranges.py) reproduces the bug without a board.
+QEMU describes only one address range, so the simulator never showed the problem. The Zero 2 W has two. The fix is in [`fdt.patch`](patches/fdt.patch), and [`tests/fdt_ranges.py`](tests/fdt_ranges.py) reproduces the bug without a board. The fix is [under review in seL4](https://github.com/seL4/util_libs/pull/211).
 
 ## Limits
 
