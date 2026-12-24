@@ -33,7 +33,7 @@ python3 tests/fdt_ranges.py work/clean/projects/util_libs
 python3 tests/fdt_ranges.py work/zero/projects/util_libs
 ```
 
-The original passes 3 of 7 cases. The patched version passes all 7.
+The original passes 3 of 7 cases. The patched version passes all 7. GitHub Actions checks both on every push, and that the patches still apply to the pinned sources.
 
 ## Interrupts
 

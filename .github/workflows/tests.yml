@@ -1,0 +1,28 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  patches:
+    name: Patches and address translation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install dtc
+        run: sudo apt-get update && sudo apt-get install -y device-tree-compiler
+      - name: Download the pinned sources and apply the patches
+        run: python3 scripts/fetch.py
+      - name: The original code shows the bug
+        run: |
+          python3 tests/fdt_ranges.py work/clean/projects/util_libs | tee original.txt || true
+          grep -qx '3/7 passed' original.txt
+      - name: The patched code passes every case
+        run: python3 tests/fdt_ranges.py work/zero/projects/util_libs
